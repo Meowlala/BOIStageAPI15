@@ -41,7 +41,10 @@ end
 ---@field Index integer
 ---@field BitValues table
 ---@field PersistentIndex integer
-
+---@field Triggered boolean? Triggered by StageAPI group trigger or vanilla room triggers if tagged with group, see StageAPI.TriggerEventGroup and room-clear check in callbacks.lua
+---@field RecentlyTriggered integer? Used by Detonators to avoid re-triggering immediately after firing
+---@field VanillaTrigger boolean? Detonator entities generated from vanilla 969 event entity
+---@field HadGrid boolean?
 
 ---@class EntityMetaArgs : EntityMeta
 ---@field Tag string

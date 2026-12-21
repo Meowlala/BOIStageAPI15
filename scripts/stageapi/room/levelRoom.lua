@@ -341,6 +341,7 @@ local function GetDifficultyRange(levelRoom)
     end
 end
 
+---@return RoomLayout
 function StageAPI.LevelRoom:GetLayout()
     if self.FromData and not self.Layout then
         local roomDesc = shared.Level:GetRooms():Get(self.FromData)

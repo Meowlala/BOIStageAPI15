@@ -112,12 +112,19 @@ function StageAPI.CustomStage:SetRoomGfx(gfx, rtype)
     end
 end
 
+---@param rooms RoomsList
+---@param rtype? RoomType
+---@param subtype? integer
+---@overload fun(rooms: table<RoomType, (RoomsList | table<integer, RoomsList>)>)
 function StageAPI.CustomStage:SetRooms(rooms, rtype, subtype)
     if not self.Rooms then
+        ---Room lists by room type and optionally subtype. Meant to have a Default at least, normally.
+        ---@type table<RoomType, {Default: RoomsList, Subtypes: table<integer, RoomsList>?}>
         self.Rooms = {}
     end
 
     if type(rooms) == "table" and rooms.Type ~= "RoomsList" then
+        ---@cast rooms table<RoomType, (RoomsList | table<integer, RoomsList>)>
         for rtype, rooms in pairs(rooms) do
             if not self.Rooms[rtype] then
                 self.Rooms[rtype] = {}
@@ -130,16 +137,17 @@ function StageAPI.CustomStage:SetRooms(rooms, rtype, subtype)
                     self.Rooms[rtype].Subtypes = {}
                 end
 
-                for subtype, rooms in pairs(rooms) do
+                for subtype, subtypeRooms in pairs(rooms) do
                     if subtype == 0 then
-                        self.Rooms[rtype].Default = rooms
+                        self.Rooms[rtype].Default = subtypeRooms
                     else
-                        self.Rooms[rtype].Subtypes[subtype] = rooms
+                        self.Rooms[rtype].Subtypes[subtype] = subtypeRooms
                     end
                 end
             end
         end
     else
+        ---@cast rooms RoomsList
         rtype = rtype or RoomType.ROOM_DEFAULT
         if not self.Rooms[rtype] then
             self.Rooms[rtype] = {}
