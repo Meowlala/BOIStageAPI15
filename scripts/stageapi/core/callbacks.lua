@@ -606,6 +606,13 @@ mod:AddCallback(ModCallbacks.MC_POST_RENDER, function()
 
         StageAPI.LastBackdropType = backdropType
     end
+
+    if StageAPI.ForcePlayerDoorSlot or StageAPI.ForcePlayerNewRoomPosition then
+        local pos = StageAPI.ForcePlayerNewRoomPosition or shared.Room:GetClampedPosition(shared.Room:GetDoorSlotPosition(StageAPI.ForcePlayerDoorSlot), 16)
+        if REPENTOGON then
+            shared.Room:GetCamera():SnapToPosition(pos)
+        end
+    end
 end)
 
 function StageAPI.SetCurrentBossRoomInPlace(bossID, room)
@@ -1360,6 +1367,10 @@ mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
 
         StageAPI.ForcePlayerDoorSlot = nil
         StageAPI.ForcePlayerNewRoomPosition = nil
+
+        if REPENTOGON then
+            shared.Room:GetCamera():SetFocusPosition(pos)
+        end
     elseif currentRoom then
         local invalidEntrance
         local validDoors = {}
