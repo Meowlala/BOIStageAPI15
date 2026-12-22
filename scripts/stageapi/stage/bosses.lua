@@ -432,6 +432,20 @@ function StageAPI.PlayBossAnimationManual(portrait, name, spot, playerPortrait, 
     StageAPI.UnskippableBossAnim = paramTable.Unskippable
 end
 
+function StageAPI.SkipBossAnimation(force)
+    if StageAPI.PlayingBossSprite and StageAPI.PlayingBossSprite:IsPlaying() then
+        if force or not StageAPI.UnskippableBossAnim then
+            StageAPI.PlayingBossSprite:Stop()
+            StageAPI.PlayingBossSprite = nil
+            StageAPI.PlayingBossSpriteBg:Stop()
+            StageAPI.PlayingBossSpriteBg = nil
+            StageAPI.PlayingBossSpriteDirt:Stop()
+            StageAPI.PlayingBossSpriteDirt = nil
+            return true
+        end
+    end
+end
+
 StageAPI.IsOddRenderFrame = nil
 local menuConfirmTriggered
 mod:AddCallback(ModCallbacks.MC_POST_RENDER, function()
@@ -455,12 +469,7 @@ mod:AddCallback(ModCallbacks.MC_POST_RENDER, function()
             StageAPI.InterpolateSprite(StageAPI.PlayerPortraitExtra,StageAPI.PlayingBossSprite:GetFrame(),ExtraPortraitAnimationTable[tab])
         end
     elseif isPlaying or StageAPI.PlayingBossSprite then
-        StageAPI.PlayingBossSprite:Stop()
-        StageAPI.PlayingBossSprite = nil
-        StageAPI.PlayingBossSpriteBg:Stop()
-        StageAPI.PlayingBossSpriteBg = nil
-        StageAPI.PlayingBossSpriteDirt:Stop()
-        StageAPI.PlayingBossSpriteDirt = nil
+        StageAPI.SkipBossAnimation()
     end
 
     if not isPlaying then
